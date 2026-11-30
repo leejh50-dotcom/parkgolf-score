@@ -253,6 +253,7 @@ body.group-return-enabled>.group-return-button{display:flex!important}
 .pasis-install-dialog #pasisInstallMessage:empty{display:none}
 .pasis-install-dialog input[hidden]{display:none!important}
 .pasis-install-divider{border:0;border-top:1px solid #d6e1ed;margin:15px 0}
+.pasis-guide-link{display:flex;align-items:center;justify-content:center;min-height:42px;margin:12px 9px 0;padding:8px 5px;border:1.5px solid #b5cce8;border-radius:9px;background:#f2f7fd;color:#174779;text-decoration:none;text-align:center;font-size:clamp(13px,3.7vw,17px);font-weight:900}.pasis-guide-link+.external-links{margin-top:9px}
 </style>
 </head>
 <body><div class="wrap">
@@ -282,7 +283,7 @@ body.group-return-enabled>.group-return-button{display:flex!important}
 <div class="winner wait" id="winner">전원 점수 전송 후 결정됩니다</div><div id="holeinoneAward" class="holeinone-award" hidden></div><div id="pending" class="hint" style="text-align:center"></div></section>
 <div class="share-row"><button type="button" id="shareResult" class="share-result" disabled>📤 공유하기</button></div>
 <div class="actions"><button class="action red" id="clear" disabled><b>🗑</b>결과삭제</button><button class="action green" id="save" disabled><b>▣</b>저장</button><button class="action blue" id="load"><b>📂</b>불러오기</button></div>
-<div id="modeNotice" class="notice setup"></div><nav class="external-links" aria-label="관련 안내"><a href="https://songgeun25.tistory.com/578" target="_blank" rel="noopener noreferrer">설명글 보러가기</a><a href="http://leejh50-dotcom.github.io/parkgolf-score/sv2_1.html" target="_blank" rel="noopener noreferrer">파시스2.1 점수판 열기</a></nav><footer>PASIS 청백 게임 1.9 PWA · Firebase 공동 전송</footer></div>
+<a class="pasis-guide-link" href="https://songgeun25.tistory.com/578" target="_blank" rel="noopener noreferrer">파시스 청백 게임 설명글 보러가기</a><nav class="external-links" aria-label="관련 안내"><a href="https://leejh50-dotcom.github.io/parkgolf-score/PASIS_CLUB_GROUP.html" target="_blank" rel="noopener noreferrer">파시스 조편성</a><a href="http://leejh50-dotcom.github.io/parkgolf-score/sv2_1.html" target="_blank" rel="noopener noreferrer">파시스2.1 점수판 열기</a></nav><footer>PASIS 청백 게임 1.9 PWA · Firebase 공동 전송</footer></div>
 <section id="pasisInnerView" aria-label="청백 게임 내부 점수판 화면" aria-hidden="true">
  <div class="pasis-back-bar"><button type="button" class="pasis-back" aria-label="청백 게임으로 돌아가기">×</button></div>
  <div class="pasis-frame-area"><iframe id="pasisInnerFrame" title="파시스2.1 점수판" allow="geolocation" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -808,8 +809,6 @@ async function checkFreshAfterResume(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkFreshAfterResume();});
 window.addEventListener('focus',checkFreshAfterResume);
-$('modeNotice').textContent='☁️ Firebase 공동 서버 · 청백 배정은 모두 동일하며 결과는 각자 별표를 눌러 공개합니다.';
-$('modeNotice').classList.remove('setup');
 updateSubmitButton();
 onAuthStateChanged(auth,user=>{
   if(user){uid=user.uid;updateSubmitButton();
