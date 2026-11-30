@@ -1493,16 +1493,16 @@
 /* 조편성 복귀: 기존 원형 버튼의 약 2/3 크기, 가는 기호 */
 button.pasis-group-return {
  display:none !important; position:fixed !important; left:12px !important;
- z-index:10050 !important; width:44px !important; height:44px !important;
- min-width:44px !important; min-height:44px !important;
- max-width:44px !important; max-height:44px !important;
+ z-index:10050 !important; width:32px !important; height:32px !important;
+ min-width:32px !important; min-height:32px !important;
+ max-width:32px !important; max-height:32px !important;
  padding:0 !important; margin:0 !important;
  border-radius:50% !important; -webkit-border-radius:50% !important;
  -webkit-appearance:none !important; appearance:none !important;
  background:rgba(255,255,255,.94) !important;
  border:1px solid #d9dfe5 !important; color:#111 !important;
  box-shadow:0 1px 4px rgba(0,0,0,.10) !important;
- font-family:Arial, sans-serif !important; font-size:27px !important;
+ font-family:Arial, sans-serif !important; font-size:23px !important;
  font-weight:400 !important; line-height:1 !important;
  text-align:center !important; align-items:center !important;
  justify-content:center !important; flex-shrink:0 !important;
@@ -1727,7 +1727,7 @@ button.pasis-group-return.visible { display:flex !important; }
 
 <div class="guide-buttons">
   <div class="guide-label">파시스2.1 도움말 / 사용 가이드</div>
-  <a class="guide-btn guide-tistory" href="https://leejh50-dotcom.github.io/parkgolf-score/PASIS_CLUB_GROUP.html" target="_blank" rel="noopener">
+  <a class="guide-btn guide-tistory" href="https://leejh50-dotcom.github.io/parkgolf-score/PASIS_CLUB_GROUP.html?from=score" target="_blank" rel="opener">
     <span class="guide-btn-text">파시스 조편성</span>
   </a>
 
@@ -3060,9 +3060,20 @@ function openPasisYoutube(){
   var params = new URLSearchParams(window.location.search);
   var from = params.get('from') || params.get('source') || '';
   var ref = document.referrer || '';
-  var fromGroup = /^(group|pasis-group|PASIS_GROUP)$/i.test(from) || /\/PASIS_(?:CLUB_)?GROUP\.html(?:[?#]|$)/i.test(ref);
+  var fromGroup = /^(group|pasis-group|PASIS_GROUP)$/i.test(from);
   if (!fromGroup) return;
-  function goGroup(){ window.location.replace(origin + base + 'PASIS_CLUB_GROUP.html'); }
+function pasisReturnTo(file){
+  var dest = new URL(file, location.href);
+  try {
+    if (window.opener && !window.opener.closed && window.opener.location.pathname === dest.pathname) {
+      window.opener.focus(); window.close();
+      setTimeout(function(){ location.replace(dest.href); }, 350); return;
+    }
+    if (document.referrer && new URL(document.referrer).pathname === dest.pathname && history.length > 1) { history.back(); return; }
+  } catch(e) {}
+  location.replace(dest.href);
+}
+  function goGroup(){ pasisReturnTo('PASIS_CLUB_GROUP.html'); }
   ['pasisGroupClose','pasisGroupBack'].forEach(function(id){
     var btn = document.getElementById(id);
     btn.classList.add('visible');
