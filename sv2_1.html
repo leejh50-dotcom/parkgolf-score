@@ -1523,6 +1523,11 @@ button.pasis-group-return.visible { display:flex !important; }
 #pasisInstallDialog #pasisCopyUrl{background:#f3f6fa!important;font-size:18px!important}
 #pasisInstallDialog hr{border:0!important;border-top:1px solid #d6e1ed!important;margin:15px 0!important}
 #pasisInstallDialog #pasisInstallMessage:empty,#pasisInstallDialog input[hidden]{display:none!important}
+
+/* 하단 안내 영역 압축 */
+.parkgolf-app .guide-divider{margin:8px 0 4px !important;}
+.parkgolf-app .guide-box{padding:10px 12px !important;margin-bottom:0 !important;}
+.parkgolf-app .pasis-home-note{padding:8px 4px 12px !important;text-align:center !important;font-size:13px !important;font-weight:700 !important;color:#526579 !important;line-height:1.4 !important;}
 </style>
 <style>
 .parkgolf-app button.pasis-share-icon{position:absolute;right:7px;top:8px;width:34px;height:34px;border:1px solid #b9d5f5;border-radius:8px;background:#ffffff18;color:white;display:grid;place-items:center;padding:4px}.pasis-install-dialog{width:min(92vw,440px);max-height:85vh;overflow:auto;border:0;border-radius:18px;padding:18px;color:#102341;background:white}.pasis-install-dialog::backdrop{background:#0008}.pasis-install-dialog h2{font-size:23px;margin:0 0 12px;text-align:center}.pasis-install-dialog button{display:block;width:100%;padding:12px 6px;margin:8px 0;border:1px solid #b6cce6;border-radius:10px;background:#eef5ff;color:#174779;font-weight:800}.pasis-install-dialog #pasisInstallNow{background:#0965c4;color:white}.pasis-install-dialog p{font-size:16px;line-height:1.5;white-space:pre-line}.pasis-install-dialog input{width:100%;font-size:14px;padding:8px;border:1px solid #aabbd0;border-radius:6px}
@@ -1723,10 +1728,8 @@ button.pasis-group-return.visible { display:flex !important; }
 <!-- ✅ 도움말/사용가이드(티스토리/유튜브) : 기존 4개 버튼 아래 -->
 <div class="guide-divider"></div>
 <div class="guide-box">
-<div class="guide-box">
 
 <div class="guide-buttons">
-  <div class="guide-label">파시스2.1 도움말 / 사용 가이드</div>
   <a class="guide-btn guide-tistory" href="https://leejh50-dotcom.github.io/parkgolf-score/PASIS_CLUB_GROUP.html?from=score" target="_blank" rel="opener">
     <span class="guide-btn-text">파시스 조편성</span>
   </a>
@@ -1735,9 +1738,8 @@ button.pasis-group-return.visible { display:flex !important; }
     <span class="guide-btn-text">유튜브 보러 가기</span>
   </a>
 </div>
-
-
 </div>
+<div class="pasis-home-note">홈 화면에 추가하면 앱 아이콘이 생성됩니다</div>
 <div id="parModal" class="modal">
 <div class="modal-content">
 <h3 data-ke-size="size23">파(PAR) 선택</h3>
