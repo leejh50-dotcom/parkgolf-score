@@ -1539,19 +1539,30 @@ button.pasis-group-return.visible { display:flex !important; }
 .pasis-install-divider{border:0;border-top:1px solid #d6e1ed;margin:15px 0}
 .pasis-install-dialog button{font-family:inherit;font-size:17px;min-height:46px}
 .parkgolf-app button.pasis-share-icon{position:absolute!important;right:7px!important;top:8px!important;width:34px!important;height:34px!important;padding:4px!important;border:1px solid #b9d5f5!important;border-radius:8px!important;background:#ffffff18!important;color:white!important;display:grid!important;place-items:center!important;}
+
+/* 상단 화면 여백 압축: 기존 기능 및 글자 크기 유지 */
+.parkgolf-app .info-section > .input-group { margin-bottom: 6px !important; }
+.parkgolf-app .info-section .setup-selectors { padding: 8px !important; }
+.parkgolf-app .info-section .setup-row + .setup-row { margin-top: 6px !important; }
+.parkgolf-app .info-section .setup-btns { gap: 5px !important; }
+.parkgolf-app .info-section .players-section { gap: 5px !important; }
+.parkgolf-app .info-section .player-input input { padding: 9px 12px !important; min-height: 44px !important; }
+.parkgolf-app .info-section .load-one-btn { min-height: 44px !important; }
+.parkgolf-app .info-section > .input-group:last-child { margin-bottom: 0 !important; }
+.parkgolf-app #coursesContainer > .course-card:first-child { margin-top: 0 !important; }
 </style>
 </head>
 
 <body>
   <div class="parkgolf-app" style="padding: 0px !important; margin: 0 !important; max-width: 100% !important; width: 100% !important;">
 <div class="container" style="padding: 0px !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; max-width: 100% !important;">
-<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px 4px !important; border-radius: 12px; margin: 0 0 8px 0 !important; text-align: center; position:relative;"><button type="button" class="pasis-share-icon" id="pasisInstallOpen" aria-label="앱 설치 및 공유" title="앱 설치 및 공유"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg></button>
-<h1 style="color: #ffffff !important; margin: 0 0 14px 0 !important; font-size: 24px !important; font-weight: bold !important; letter-spacing: -0.5px !important;">파크골프 점수 기록표</h1>
+<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 16px 4px !important; border-radius: 12px; margin: 0 0 6px 0 !important; text-align: center; position:relative;"><button type="button" class="pasis-share-icon" id="pasisInstallOpen" aria-label="앱 설치 및 공유" title="앱 설치 및 공유"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg></button>
+<h1 style="color: #ffffff !important; margin: 0 0 6px 0 !important; font-size: 24px !important; font-weight: bold !important; letter-spacing: -0.5px !important;">파크골프 점수 기록표</h1>
 <div style="display: inline-block; background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 8px;">
 <span style="font-size: 15px; color: #fff3e0; font-weight: 600; letter-spacing: 0.5px;">파시스 sv2.1 클럽용</span>
 </div>
 </div>
-<div class="info-section" style="padding: 3px !important; margin: 0 0 8px 0 !important;">
+<div class="info-section" style="padding: 0 3px !important; margin: 0 0 2px 0 !important;">
 <div class="input-group">
 <input id="dateInput" readonly="readonly" type="text" style="text-align: center; font-weight: bold;" />
 </div>
@@ -1565,7 +1576,7 @@ button.pasis-group-return.visible { display:flex !important; }
 <div class="input-group">
 <input id="teamNameInput" type="text" placeholder="조(팀)명 넣기" autocomplete="off" enterkeyhint="done" name="pgSearchTeamField" style="text-align: center; font-size: 16px; font-weight: 600; padding: 12px;" />
 </div>
-<div class="input-group" style="margin-top: 30px !important;">
+<div class="input-group" style="margin-top: 0 !important;">
 <div class="setup-selectors">
 <div class="setup-row">
 <span class="setup-label">경기자 수</span>
@@ -1587,7 +1598,7 @@ button.pasis-group-return.visible { display:flex !important; }
 </div>
 </div>
 </div>
-<div class="input-group" style="margin-top: 16px !important;"><label style="font-size: 21px !important; text-align: center; font-weight: 900;">경기자 이름 등록</label>
+<div class="input-group" style="margin-top: 8px !important;"><label style="font-size: 21px !important; text-align: center; font-weight: 900;">경기자 이름 등록</label>
 <div class="players-section">
 <div class="player-input" id="playerRow1">
 <div class="player-number">1</div>
@@ -1612,7 +1623,7 @@ button.pasis-group-return.visible { display:flex !important; }
 <button type="button" class="clear-btn" onclick="clearPlayerNames()" style="width:100%; margin-top:10px; padding:12px; border-radius:10px; font-size:15px; font-weight:800;">이름·점수 지우기</button>
 </div>
 </div>
-<div class="input-group" style="margin-bottom: 2px !important;"><label style="display: block; margin-top: 0px !important; margin-bottom: 0px !important; font-size: 21px !important; text-align: center; font-weight: 900;">코스별 점수 기록</label>
+<div class="input-group" style="margin-bottom: 0 !important;"><label style="display: block; margin-top: 0px !important; margin-bottom: 0px !important; font-size: 21px !important; text-align: center; font-weight: 900;">코스별 점수 기록</label>
 </div>
 </div>
 
