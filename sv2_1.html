@@ -1623,7 +1623,7 @@ button.pasis-group-return.visible { display:flex !important; }
 <button type="button" class="clear-btn" onclick="clearPlayerNames()" style="width:100%; margin-top:10px; padding:12px; border-radius:10px; font-size:15px; font-weight:800;">이름·점수 지우기</button>
 </div>
 </div>
-<div class="input-group" style="margin-bottom: 0 !important;"><label style="display: block; margin-top: 0px !important; margin-bottom: 0px !important; font-size: 21px !important; text-align: center; font-weight: 900;">코스별 점수 기록</label>
+<div class="input-group" style="margin-bottom: 0 !important;"><label style="display: block; margin-top: 20px !important; margin-bottom: 0px !important; font-size: 21px !important; text-align: center; font-weight: 900;">코스별 점수 기록</label>
 </div>
 </div>
 
@@ -1651,7 +1651,7 @@ button.pasis-group-return.visible { display:flex !important; }
 <div>조(팀): <span id="shareTeamName"></span></div>
 </div>
 </div>
-<h2 style="text-align: center; color: #1e3c72; margin: 40px 0 10px 0 !important; font-size: 21px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif !important; font-weight: 900 !important;">코스별 합계표</h2>
+<h2 style="text-align: center; color: #1e3c72; margin: 12px 0 10px 0 !important; font-size: 21px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif !important; font-weight: 900 !important;">코스별 합계표</h2>
 <table class="summary-table-new" style="width: 100%; border-collapse: collapse; margin: 0; table-layout: auto;">
     <thead>
         <tr>
@@ -2715,7 +2715,7 @@ button.pasis-group-return.visible { display:flex !important; }
         function renderCourseTable(courseName, index) {
             const pars = coursePars[courseName];
             const totalPar = pars.reduce(function(a, b) { return a + b; }, 0);
-            const spacer = index > 0 ? '<div style="height: 50px; margin: 0; padding: 0; background: transparent;"></div>' : '';
+            const spacer = index > 0 ? '<div style="height: 12px; margin: 0; padding: 0; background: transparent;"></div>' : '';
 
             // [개선] '파' 별도 칸 제거 → '홀' 아래에 (파) 2줄 표기 (파 클릭 시 조정 기능 유지)
             let html = spacer
