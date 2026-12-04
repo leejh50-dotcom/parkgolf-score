@@ -3123,6 +3123,28 @@ el('pasisCopyUrl').onclick=copy;
 el('pasisShareUrl').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'파시스2.1',url});return;}catch(e){if(e.name==='AbortError')return;}}await copy();msg.textContent+=' 카카오톡 또는 메일에 붙여넣어 공유할 수 있습니다.';};
 })();
 </script>
+<!-- 조(팀)명 자동 저장 및 복원 -->
+<script>
+(function () {
+    function initTeamNameStorage() {
+        const input = document.getElementById('teamNameInput');
+        if (!input) return;
 
+        const key = 'pasis21_saved_team_name';
+
+        const saved = localStorage.getItem(key);
+        if (saved !== null) {
+            input.value = saved;
+            updateTeamName();
+        }
+
+        input.addEventListener('input', function () {
+            localStorage.setItem(key, input.value);
+        });
+    }
+
+    window.addEventListener('load', initTeamNameStorage);
+})();
+</script>
 </body>
 </html>
