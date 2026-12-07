@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light only">
   <title>파시스워치</title>
-<meta name="apple-mobile-web-app-title" content="파시스2.1">
+  <meta name="apple-mobile-web-app-title" content="파시스워치">
+
   <!-- PWA -->
   <link rel="manifest" href="manifest-watch.json">
   <link rel="apple-touch-icon" sizes="180x180" href="pasis-watch-180.png">
@@ -1488,19 +1489,80 @@
   align-items: center !important;
   justify-content: center !important;
 }
-  </style>
+  
+/* 조편성 복귀: 기존 원형 버튼의 약 2/3 크기, 가는 기호 */
+button.pasis-group-return {
+ display:none !important; position:fixed !important; left:12px !important;
+ z-index:10050 !important; width:32px !important; height:32px !important;
+ min-width:32px !important; min-height:32px !important;
+ max-width:32px !important; max-height:32px !important;
+ padding:0 !important; margin:0 !important;
+ border-radius:50% !important; -webkit-border-radius:50% !important;
+ -webkit-appearance:none !important; appearance:none !important;
+ background:rgba(255,255,255,.94) !important;
+ border:1px solid #d9dfe5 !important; color:#111 !important;
+ box-shadow:0 1px 4px rgba(0,0,0,.10) !important;
+ font-family:Arial, sans-serif !important; font-size:23px !important;
+ font-weight:400 !important; line-height:1 !important;
+ text-align:center !important; align-items:center !important;
+ justify-content:center !important; flex-shrink:0 !important;
+ cursor:pointer !important; -webkit-tap-highlight-color:transparent;
+}
+button.pasis-group-return.pasis-return-top { top:calc(env(safe-area-inset-top, 0px) + 12px) !important; }
+button.pasis-group-return.pasis-return-bottom { bottom:calc(env(safe-area-inset-bottom, 0px) + 18px) !important; }
+button.pasis-group-return.visible { display:flex !important; }
+
+/* PASIS 2.1: isolate install dialog from legacy global reset */
+#pasisInstallDialog{position:fixed!important;inset:0!important;margin:auto!important;width:calc(100% - 32px)!important;max-width:440px!important;max-height:calc(100% - 48px)!important;box-sizing:border-box!important;padding:18px!important;border:0!important;border-radius:18px!important;overflow:auto!important;background:#fff!important;color:#102341!important;font-family:inherit!important;line-height:1.5!important;}
+#pasisInstallDialog:not([open]){display:none!important}
+#pasisInstallDialog[open]{display:block!important}
+#pasisInstallDialog h2{font-size:23px!important;text-align:center!important;margin:0 0 14px!important;padding:0!important;line-height:1.3!important}
+#pasisInstallDialog p{font-size:16px!important;line-height:1.5!important;margin:10px 0!important;padding:0!important;white-space:pre-line!important}
+#pasisInstallDialog button,#pasisInstallDialog .pasis-install-heading{box-sizing:border-box!important;width:100%!important;display:block!important;margin:10px 0!important;padding:12px 6px!important;border:1px solid #b6cce6!important;border-radius:10px!important;background:#eef5ff!important;color:#194c80!important;font-size:17px!important;font-weight:800!important;line-height:1.35!important;text-align:center!important;min-height:46px!important}
+#pasisInstallDialog .pasis-install-heading,#pasisInstallDialog #pasisShareUrl{background:#eaf3fd!important;border:2px solid #285580!important;font-size:19px!important}
+#pasisInstallDialog #pasisCopyUrl{background:#f3f6fa!important;font-size:18px!important}
+#pasisInstallDialog hr{border:0!important;border-top:1px solid #d6e1ed!important;margin:15px 0!important}
+#pasisInstallDialog #pasisInstallMessage:empty,#pasisInstallDialog input[hidden]{display:none!important}
+
+/* 하단 안내 영역 압축 */
+.parkgolf-app .guide-divider{margin:8px 0 4px !important;}
+.parkgolf-app .guide-box{padding:10px 12px !important;margin-bottom:0 !important;}
+.parkgolf-app .pasis-home-note{padding:8px 4px 12px !important;text-align:center !important;font-size:13px !important;font-weight:700 !important;color:#526579 !important;line-height:1.4 !important;}
+</style>
+<style>
+.parkgolf-app button.pasis-share-icon{position:absolute;right:7px;top:8px;width:34px;height:34px;border:1px solid #b9d5f5;border-radius:8px;background:#ffffff18;color:white;display:grid;place-items:center;padding:4px}.pasis-install-dialog{width:min(92vw,440px);max-height:85vh;overflow:auto;border:0;border-radius:18px;padding:18px;color:#102341;background:white}.pasis-install-dialog::backdrop{background:#0008}.pasis-install-dialog h2{font-size:23px;margin:0 0 12px;text-align:center}.pasis-install-dialog button{display:block;width:100%;padding:12px 6px;margin:8px 0;border:1px solid #b6cce6;border-radius:10px;background:#eef5ff;color:#174779;font-weight:800}.pasis-install-dialog #pasisInstallNow{background:#0965c4;color:white}.pasis-install-dialog p{font-size:16px;line-height:1.5;white-space:pre-line}.pasis-install-dialog input{width:100%;font-size:14px;padding:8px;border:1px solid #aabbd0;border-radius:6px}
+.pasis-install-dialog .pasis-install-heading,.pasis-install-dialog #pasisShareUrl{box-sizing:border-box;width:100%;background:#eaf3fd;border:2px solid #285580;border-radius:10px;color:#194c80;font-size:19px;font-weight:800;text-align:center;padding:12px 6px;margin:8px 0}
+.pasis-install-dialog #pasisCopyUrl{background:#f3f6fa;color:#194c80;font-size:18px}
+.pasis-install-dialog p{margin:10px 0;font-size:16px;line-height:1.5}
+.pasis-install-dialog #pasisInstallMessage:empty{display:none}
+.pasis-install-dialog input[hidden]{display:none!important}
+.pasis-install-divider{border:0;border-top:1px solid #d6e1ed;margin:15px 0}
+.pasis-install-dialog button{font-family:inherit;font-size:17px;min-height:46px}
+.parkgolf-app button.pasis-share-icon{position:absolute!important;right:7px!important;top:8px!important;width:34px!important;height:34px!important;padding:4px!important;border:1px solid #b9d5f5!important;border-radius:8px!important;background:#ffffff18!important;color:white!important;display:grid!important;place-items:center!important;}
+
+/* 상단 화면 여백 압축: 기존 기능 및 글자 크기 유지 */
+.parkgolf-app .info-section > .input-group { margin-bottom: 6px !important; }
+.parkgolf-app .info-section .setup-selectors { padding: 8px !important; }
+.parkgolf-app .info-section .setup-row + .setup-row { margin-top: 6px !important; }
+.parkgolf-app .info-section .setup-btns { gap: 5px !important; }
+.parkgolf-app .info-section .players-section { gap: 5px !important; }
+.parkgolf-app .info-section .player-input input { padding: 9px 12px !important; min-height: 44px !important; }
+.parkgolf-app .info-section .load-one-btn { min-height: 44px !important; }
+.parkgolf-app .info-section > .input-group:last-child { margin-bottom: 0 !important; }
+.parkgolf-app #coursesContainer > .course-card:first-child { margin-top: 0 !important; }
+</style>
 </head>
 
 <body>
   <div class="parkgolf-app" style="padding: 0px !important; margin: 0 !important; max-width: 100% !important; width: 100% !important;">
 <div class="container" style="padding: 0px !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; max-width: 100% !important;">
-<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px 4px !important; border-radius: 12px; margin: 0 0 8px 0 !important; text-align: center;">
-<h1 style="color: #ffffff !important; margin: 0 0 14px 0 !important; font-size: 24px !important; font-weight: bold !important; letter-spacing: -0.5px !important;">파크골프 점수 기록표</h1>
+<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 16px 4px !important; border-radius: 12px; margin: 0 0 6px 0 !important; text-align: center; position:relative;"><button type="button" class="pasis-share-icon" id="pasisInstallOpen" aria-label="앱 설치 및 공유" title="앱 설치 및 공유"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg></button>
+<h1 style="color: #ffffff !important; margin: 0 0 6px 0 !important; font-size: 24px !important; font-weight: bold !important; letter-spacing: -0.5px !important;">파크골프 점수 기록표</h1>
 <div style="display: inline-block; background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 8px;">
 <span style="font-size: 15px; color: #fff3e0; font-weight: 600; letter-spacing: 0.5px;">파시스 sv2.1 클럽용</span>
 </div>
 </div>
-<div class="info-section" style="padding: 3px !important; margin: 0 0 8px 0 !important;">
+<div class="info-section" style="padding: 0 3px !important; margin: 0 0 2px 0 !important;">
 <div class="input-group">
 <input id="dateInput" readonly="readonly" type="text" style="text-align: center; font-weight: bold;" />
 </div>
@@ -1511,24 +1573,10 @@
 </div>
 <button class="map-link" onclick="openMap()" style="margin-left: 8px; width: 60px; padding: 12px 8px; height: auto; flex-shrink: 0;">지도</button>
 </div>
-
 <div class="input-group">
-<input id="teamNameInput" oninput="updateTeamName(); autoSave();" type="text" placeholder="조(팀)명 넣기" autocomplete="off" enterkeyhint="done" name="pgSearchTeamField" style="text-align: center; font-size: 16px; font-weight: 600; padding: 12px;" />
+<input id="teamNameInput" type="text" placeholder="조(팀)명 넣기" autocomplete="off" enterkeyhint="done" name="pgSearchTeamField" style="text-align: center; font-size: 16px; font-weight: 600; padding: 12px;" />
 </div>
-<!-- PASIS 2단계: 워치 전송 시에만 화면 유형을 묻는 선택창 -->
-<div id="pasisLayoutModal" role="dialog" aria-modal="true" aria-labelledby="pasisLayoutModalTitle" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100dvh; background:rgba(0,0,0,.60); z-index:99990; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; transform:none;">
-  <div style="width:100%; max-width:360px; background:#fff; border-radius:14px; padding:22px 16px; box-shadow:0 8px 28px rgba(0,0,0,.3);">
-    <div id="pasisLayoutModalTitle" style="text-align:center; font-size:21px; font-weight:900; color:#172b4d; margin-bottom:10px !important;">⌚ 워치 화면 선택</div>
-    <div style="text-align:center; font-size:14px; color:#444; margin-bottom:16px !important;">화면 형태를 선택하면 워치로 전송합니다.</div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-      <button type="button" onclick="choosePasisWatchLayoutAndSend('basic')" style="background:#4263bb !important; color:#fff !important; border:2px solid #314b91 !important; padding:16px 5px !important;">기본형</button>
-      <button type="button" onclick="choosePasisWatchLayoutAndSend('grid')" style="background:#147d7a !important; color:#fff !important; border:2px solid #0e5d5a !important; padding:16px 5px !important;">정방형</button>
-    </div>
-    <button type="button" onclick="closePasisWatchLayoutModal()" style="width:100%; margin-top:12px !important; background:#e9ecef !important; color:#333 !important; border:1px solid #aaa !important;">취소</button>
-  </div>
-</div>
-</div>
-<div class="input-group" style="margin-top: 0px !important;">
+<div class="input-group" style="margin-top: 0 !important;">
 <div class="setup-selectors">
 <div class="setup-row">
 <span class="setup-label">경기자 수</span>
@@ -1550,7 +1598,7 @@
 </div>
 </div>
 </div>
-<div class="input-group" style="margin-top: 16px !important;"><label style="font-size: 21px !important; text-align: center; font-weight: 900;">경기자 이름 등록</label>
+<div class="input-group" style="margin-top: 8px !important;"><label style="font-size: 21px !important; text-align: center; font-weight: 900;">경기자 이름 등록</label>
 <div class="players-section">
 <div class="player-input" id="playerRow1">
 <div class="player-number">1</div>
@@ -1576,7 +1624,7 @@
 </div>
 </div>
 <!-- UI 배치만 변경: 기존 워치 버튼과 onclick 동작 유지 -->
-<div class="pasis-watch-button-row" style="display:flex; gap:4px; width:100%; margin:6px 0 48px 0 !important; align-items:stretch;">
+<div class="pasis-watch-button-row" style="display:flex; gap:4px; width:100%; margin:6px 0 0 0 !important; align-items:stretch;">
   <div class="input-group" style="flex:1 1 0; min-width:0; margin:0 !important;">
     <button id="watchSendBtn" onclick="sendScoresToPasisWatch()" style="width: 100%; height:100%; padding: 12px 2px; font-size: 14px !important; font-weight: 600; background: #28a745; color: #fff; border: none; border-radius: 8px; white-space:nowrap;">⌚ 워치로 보내기</button>
   </div>
@@ -1585,7 +1633,19 @@
   </div>
 </div>
 <div id="watchLoadStatus" role="status" aria-live="polite" style="font-size: 13px;"></div>
-<div class="input-group" style="margin-bottom: 2px !important;"><label style="display: block; margin-top: 0px !important; margin-bottom: 0px !important; font-size: 21px !important; text-align: center; font-weight: 900;">코스별 점수 기록</label>
+<!-- PASIS 2단계: 워치 전송 시에만 화면 유형을 묻는 선택창 -->
+<div id="pasisLayoutModal" role="dialog" aria-modal="true" aria-labelledby="pasisLayoutModalTitle" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100dvh; background:rgba(0,0,0,.60); z-index:99990; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; transform:none;">
+  <div style="width:100%; max-width:360px; background:#fff; border-radius:14px; padding:22px 16px; box-shadow:0 8px 28px rgba(0,0,0,.3);">
+    <div id="pasisLayoutModalTitle" style="text-align:center; font-size:21px; font-weight:900; color:#172b4d; margin-bottom:10px !important;">⌚ 워치 화면 선택</div>
+    <div style="text-align:center; font-size:14px; color:#444; margin-bottom:16px !important;">화면 형태를 선택하면 워치로 전송합니다.</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <button type="button" onclick="choosePasisWatchLayoutAndSend('basic')" style="background:#4263bb !important; color:#fff !important; border:2px solid #314b91 !important; padding:16px 5px !important;">기본형</button>
+      <button type="button" onclick="choosePasisWatchLayoutAndSend('grid')" style="background:#147d7a !important; color:#fff !important; border:2px solid #0e5d5a !important; padding:16px 5px !important;">정방형</button>
+    </div>
+    <button type="button" onclick="closePasisWatchLayoutModal()" style="width:100%; margin-top:12px !important; background:#e9ecef !important; color:#333 !important; border:1px solid #aaa !important;">취소</button>
+  </div>
+</div>
+<div class="input-group" style="margin-bottom: 0 !important;"><label style="display: block; margin-top: 20px !important; margin-bottom: 0px !important; font-size: 21px !important; text-align: center; font-weight: 900;">코스별 점수 기록</label>
 </div>
 </div>
 
@@ -1613,7 +1673,7 @@
 <div>조(팀): <span id="shareTeamName"></span></div>
 </div>
 </div>
-<h2 style="text-align: center; color: #1e3c72; margin: 40px 0 10px 0 !important; font-size: 21px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif !important; font-weight: 900 !important;">코스별 합계표</h2>
+<h2 style="text-align: center; color: #1e3c72; margin: 12px 0 10px 0 !important; font-size: 21px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif !important; font-weight: 900 !important;">코스별 합계표</h2>
 <table class="summary-table-new" style="width: 100%; border-collapse: collapse; margin: 0; table-layout: auto;">
     <thead>
         <tr>
@@ -1696,23 +1756,24 @@
 <div class="button-group" style="margin-top: 20px;"><button class="save-btn" onclick="saveData()">저장하기</button> <button class="history-btn" onclick="openHistoryModal()">저장된 기록<br>(<span id="historyCount">0</span>)</button></div>
 <div style="margin-top: 10px; padding: 0;"><button id="shareResultBtn" class="share-btn" onclick="shareResult()" style="width: 100% !important; padding: 10px 8px !important; font-size: 16px !important;">결과 공유하기</button></div>
 
+<a href="https://songgeun25.tistory.com/576" target="_blank" rel="noopener" style="display:block!important;width:100%!important;margin:8px 0 0!important;padding:9px 4px!important;background:#f4f6f8!important;color:#344b62!important;border-radius:8px!important;text-align:center!important;font-size:16px!important;font-weight:700!important;text-decoration:none!important;">파시스2.1 설명글 보러가기</a>
+
 <!-- ✅ 도움말/사용가이드(티스토리/유튜브) : 기존 4개 버튼 아래 -->
 <div class="guide-divider"></div>
 <div class="guide-box">
+
 <div class="guide-buttons">
-  <div class="guide-label" style="font-size:18px !important; color:#1e3c72 !important;">앱 소개</div>
-  <div class="guide-label">파시스2.1 도움말 / 사용 가이드</div>
-  <a class="guide-btn guide-tistory" href="https://songgeun25.tistory.com/576" target="_blank" rel="noopener">
-    <span class="guide-btn-text">설명글 보러 가기</span>
+  <a class="guide-btn guide-tistory" href="https://leejh50-dotcom.github.io/parkgolf-score/PASIS_CLUB_GROUP.html?from=score" target="_blank" rel="opener">
+    <span class="guide-btn-text">파시스 조편성</span>
   </a>
 
   <a class="guide-btn guide-youtube" href="https://youtu.be/EZeR7lyz1_k" target="_blank" rel="noopener">
     <span class="guide-btn-text">유튜브 보러 가기</span>
   </a>
 </div>
-
-
 </div>
+<a href="https://songgeun25.tistory.com/580" target="_blank" rel="noopener" style="display:block!important;margin:8px 12px 0!important;padding:12px 5px!important;background:#2460df!important;color:#fff!important;border-radius:10px!important;text-align:center!important;font-size:16px!important;font-weight:800!important;line-height:1.4!important;text-decoration:none!important;">파시스 통합 홈페이지 바로 가기</a>
+<div class="pasis-home-note">홈 화면에 추가하면 앱 아이콘이 생성됩니다</div>
 <div id="parModal" class="modal">
 <div class="modal-content">
 <h3 data-ke-size="size23">파(PAR) 선택</h3>
@@ -1733,50 +1794,7 @@
 <button class="modal-close" onclick="closeModal()">취소</button></div>
 </div>
 <div id="toast" class="toast">&nbsp;</div>
-<div id="clearConfirmModal" class="modal">
-  <div class="modal-content" style="max-width: 340px; text-align: center;">
-    <h3 style="margin-bottom: 24px;">모든 경기자 이름과 점수를 지우시겠습니까?</h3>
 
-    <div style="display:flex; gap:10px;">
-      <button
-        type="button"
-        onclick="closeClearConfirm()"
-        style="flex:1; padding:14px; border:none; border-radius:10px; font-size:17px; font-weight:800;">
-        취소
-      </button>
-
-      <button
-        type="button"
-        onclick="confirmClearPlayerNames()"
-        style="flex:1; padding:14px; border:none; border-radius:10px; font-size:17px; font-weight:800; background:#dc3545; color:white;">
-        초기화
-      </button>
-    </div>
-  </div>
-</div>
-
-<div id="historyDeleteConfirmModal" class="modal" style="z-index: 10000 !important;">
-  <div class="modal-content" style="max-width: 340px; text-align: center;">
-    <h3 style="margin-bottom: 24px;">이 기록을 삭제하시겠습니까?</h3>
-
-    <div style="display:flex; gap:10px;">
-      <button
-        type="button"
-        onclick="closeHistoryDeleteConfirm()"
-        style="flex:1; padding:14px; border:none; border-radius:10px; font-size:17px; font-weight:800;">
-        취소
-      </button>
-
-      <button
-        type="button"
-        onclick="confirmDeleteHistory()"
-        style="flex:1; padding:14px; border:none; border-radius:10px; font-size:17px; font-weight:800; background:#dc3545; color:white;">
-        삭제
-      </button>
-    </div>
-  </div>
-</div>
-  
 <div id="loadingModal" class="modal">
 <div class="modal-content" style="text-align: center; padding: 40px;">
 <div style="font-size: 48px; margin-bottom: 20px;">📸</div>
@@ -2759,8 +2777,8 @@ console.log('WATCH CLEAR GAME SENT');
                            '<div class="history-item-players">👥 ' + playerList + '</div>' +
                            '</div>' +
                            '<div class="history-item-actions">' +
-                           '<button type="button" class="load-btn" onclick="event.stopPropagation(); loadHistory(' + history.id + ');">불러오기</button>' +
-                           '<button type="button" class="delete-btn-small" onclick="event.stopPropagation(); deleteHistory(' + history.id + ');">삭제</button>' +
+                           '<button class="load-btn" onclick="loadHistory(' + history.id + ')">불러오기</button>' +
+                           '<button class="delete-btn-small" onclick="deleteHistory(' + history.id + ')">삭제</button>' +
                            '</div>' +
                            '</div>';
                 });
@@ -2824,44 +2842,16 @@ console.log('WATCH CLEAR GAME SENT');
             }
         }
         
-        let pendingDeleteHistoryId = null;
-
-function deleteHistory(id) {
-    // 기록 목록에서 선택한 ID만 삭제 대상으로 보관합니다. 이 단계에서는 삭제하지 않습니다.
-    const histories = getAllHistories();
-    if (!histories.some(function(h) { return String(h.id) === String(id); })) return;
-    pendingDeleteHistoryId = id;
-    const confirmModal = document.getElementById('historyDeleteConfirmModal');
-    // 목록창보다 삭제 확인창이 확실하게 앞에 보이도록 합니다.
-    confirmModal.style.setProperty('z-index', '10001', 'important');
-    confirmModal.classList.add('show');
-}
-
-function closeHistoryDeleteConfirm() {
-    document.getElementById('historyDeleteConfirmModal').classList.remove('show');
-    pendingDeleteHistoryId = null;
-}
-
-function confirmDeleteHistory() {
-    if (pendingDeleteHistoryId === null) return;
-
-    let histories = getAllHistories();
-    histories = histories.filter(function(h) {
-        return String(h.id) !== String(pendingDeleteHistoryId);
-    });
-
-    localStorage.setItem(
-        'parkGolfHistories_sv21',
-        JSON.stringify(histories)
-    );
-
-    document.getElementById('historyDeleteConfirmModal').classList.remove('show');
-    pendingDeleteHistoryId = null;
-
-    updateHistoryCount();
-    openHistoryModal();
-    showToast('기록이 삭제되었습니다');
-}
+        function deleteHistory(id) {
+            if (confirm('이 기록을 삭제하시겠습니까?')) {
+                let histories = getAllHistories();
+                histories = histories.filter(function(h) { return h.id !== id; });
+                localStorage.setItem('parkGolfHistories_sv21', JSON.stringify(histories));
+                updateHistoryCount();
+                openHistoryModal(); // 목록 새로고침
+                showToast('기록이 삭제되었습니다');
+            }
+        }
         
         // 결과 공유 기능
         function shareResult() {
@@ -3077,107 +3067,6 @@ function confirmDeleteHistory() {
             document.getElementById('shareTeamName').textContent = teamName;
         }
 
-        // 파시스워치에서 점수 데이터 불러오기
-        // 사전 조건: 폰의 Wi-Fi가 워치의 "PASIS워치-○조"에 연결되어 있어야 함
-        function loadFromWatch() {
-            const btn = document.getElementById('watchLoadBtn');
-            const originalText = btn.textContent;
-            btn.textContent = '불러오는 중...';
-            btn.disabled = true;
-
-            fetch('http://192.168.4.1/scores')
-                .then(function(response) {
-                    if (!response.ok) throw new Error('워치 응답 오류: ' + response.status);
-                    return response.json();
-                })
-                .then(function(data) {
-                    // 조명 반영
-                    if (data.teamName) {
-                        document.getElementById('teamNameInput').value = data.teamName;
-                        updateTeamName();
-                    }
-
-                    // 선수명 반영
-                    if (Array.isArray(data.playerNames)) {
-                        for (let i = 0; i < 4; i++) {
-                            playerNames[i] = data.playerNames[i] || '';
-                            const input = document.getElementById('player' + (i + 1));
-                            if (input) input.value = playerNames[i];
-                        }
-                    }
-
-                    // 점수 데이터 반영 (구조가 sv2.1과 동일하므로 그대로 대입)
-                    if (data.scores) {
-                        scores = data.scores;
-                    }
-
-                    renderAllCourses();
-                    updateSummary();
-                    autoSave();
-
-                    btn.textContent = '✅ 불러오기 완료';
-                    setTimeout(function() {
-                        btn.textContent = originalText;
-                        btn.disabled = false;
-                    }, 2000);
-                })
-                .catch(function(err) {
-                    console.error(err);
-                    alert('워치에서 데이터를 불러오지 못했습니다.\n\n확인해주세요:\n1) 휴대폰 Wi-Fi가 "PASIS워치-○조"에 연결되어 있는지\n2) 모바일 데이터(셀룰러)를 잠시 꺼두었는지\n\n오류: ' + err.message);
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                });
-        }
-
-        // 경기 시작 전, 폰에서 등록한 기본정보(조명/장소/경기자수/코스수/경기자이름)를
-        // 워치로 전송해 초기 세팅하는 함수.
-        // 사전 조건: 폰의 Wi-Fi가 워치의 "PASIS워치-○조"에 연결되어 있어야 함
-        function sendToWatch() {
-            const btn = document.getElementById('watchSendBtn');
-            const originalText = btn.textContent;
-            btn.textContent = '보내는 중...';
-            btn.disabled = true;
-
-            const teamName = document.getElementById('teamNameInput').value || '미입력';
-            const location = document.getElementById('locationInput').value || '';
-            const names = [];
-            for (let i = 1; i <= 4; i++) {
-                const input = document.getElementById('player' + i);
-                names.push(input ? (input.value || '') : '');
-            }
-            const courseCount = Math.round(selectedHoles / 9);
-
-            const payload = {
-                teamName: teamName,
-                location: location,
-                playerNames: names,
-                playerCount: activePlayerCount,
-                courseCount: courseCount
-            };
-
-            fetch('http://192.168.4.1/setup', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            })
-                .then(function(response) {
-                    if (!response.ok) throw new Error('워치 응답 오류: ' + response.status);
-                    return response.json();
-                })
-                .then(function(data) {
-                    btn.textContent = '✅ 보내기 완료';
-                    setTimeout(function() {
-                        btn.textContent = originalText;
-                        btn.disabled = false;
-                    }, 2000);
-                })
-                .catch(function(err) {
-                    console.error(err);
-                    alert('워치로 정보를 보내지 못했습니다.\n\n확인해주세요:\n1) 휴대폰 Wi-Fi가 "PASIS워치-○조"에 연결되어 있는지\n2) 모바일 데이터(셀룰러)를 잠시 꺼두었는지\n\n오류: ' + err.message);
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                });
-        }
         
         function loadData() {
             const saved = localStorage.getItem('parkGolfData_sv21');
@@ -3238,12 +3127,11 @@ function confirmDeleteHistory() {
             }
             
             const location = document.getElementById('locationInput').value;
-
-            const teamName = document.getElementById('teamNameInput').value;
-          
+            
             const data = {
                 location: location,
-                teamName: teamName,
+                teamName: document.getElementById('teamNameInput').value,
+                activePlayerCount: activePlayerCount,
                 selectedHoles: selectedHoles,
                 coursePars: coursePars,
                 scores: scores,
@@ -3484,7 +3372,7 @@ function confirmDeleteHistory() {
                     });
 
                     const label = document.createElement('span');
-                    label.style.cssText = 'font-size:15px; font-weight:bold; color:#1e3c72;';
+                    label.style.cssText = 'flex:1; text-align:center; font-size:22px !important; font-weight:900 !important; color:#1e3c72;';
                     label.textContent = normalizePlayerName(name);
                     row.appendChild(label);
 
@@ -3521,7 +3409,7 @@ function confirmDeleteHistory() {
                     playerNames[targetPlayerSlot - 1] = name;
                     renderAllCourses();
                     updateSummary();
-                    autoSave();
+                    saveData();
                     closeNameListModal();
                     showToast(name + ' 선택됨');
                     targetPlayerSlot = null;
@@ -3538,7 +3426,7 @@ function confirmDeleteHistory() {
                     playerNames[i-1] = name;
                     renderAllCourses();
                     updateSummary();
-                    autoSave();
+                    saveData();
                     closeNameListModal();
                     showToast(name + ' 선택됨');
                     return;
@@ -3565,74 +3453,24 @@ function confirmDeleteHistory() {
             modal.style.setProperty('display', 'none', 'important');
         }
         
-function closeClearConfirm() {
-    document.getElementById('clearConfirmModal').classList.remove('show');
-}
-
-function confirmClearPlayerNames() {
-    closeClearConfirm();
-    clearPlayerNames(true);
-}
-
-async function clearPlayerNames(confirmed = false) {
-    if (!confirmed) {
-        document.getElementById('clearConfirmModal').classList.add('show');
-        return;
-    }
-
-    // 휴대폰 경기자 이름 삭제
-    for (let i = 1; i <= 4; i++) {
-        document.getElementById('player' + i).value = '';
-        playerNames[i - 1] = '';
-    }
-
-     // 조(팀)명도 함께 삭제
-    document.getElementById('teamNameInput').value = '';
-    updateTeamName();
-  
-    // 휴대폰 A~D 전체 점수 삭제
-    scores = {
-        A: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') },
-        B: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') },
-        C: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') },
-        D: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') }
-    };
-
-    renderAllCourses();
-    updateSummary();
-    autoSave();
-
-    // 워치 A~D 전체 점수도 초기화
-    try {
-    if (
-        pasisBleDevice &&
-        pasisBleDevice.gatt &&
-        pasisBleDevice.gatt.connected &&
-        pasisBleRx
-    ) {
-        const packet = new Uint8Array([
-            0x01,
-            0x32,
-            0x00,
-            0x00
-        ]);
-
-        if (
-            typeof pasisBleRx.writeValueWithResponse === 'function'
-        ) {
-            await pasisBleRx.writeValueWithResponse(packet);
-        } else {
-            await pasisBleRx.writeValue(packet);
+        function clearPlayerNames() {
+            if (confirm('모든 경기자 이름과 점수를 지우시겠습니까?')) {
+                for (let i = 1; i <= 4; i++) {
+                    document.getElementById('player' + i).value = '';
+                    playerNames[i-1] = '';
+                }
+                scores = {
+                    A: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') },
+                    B: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') },
+                    C: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') },
+                    D: { 1: Array(9).fill(''), 2: Array(9).fill(''), 3: Array(9).fill(''), 4: Array(9).fill('') }
+                };
+                renderAllCourses();
+                updateSummary();
+                saveData();
+                showToast('경기자 이름과 점수가 지워졌습니다');
+            }
         }
-    } else {
-        console.log('PASIS WATCH 미연결 - 휴대폰만 삭제');
-    }
-} catch (err) {
-    console.log('PASIS WATCH CLEAR FAILED:', err);
-}
-
-    showToast('경기자 이름과 점수가 지워졌습니다');
-}
         
         function openParModal(course, hole) {
             currentParCourse = course;
@@ -3702,7 +3540,7 @@ async function clearPlayerNames(confirmed = false) {
             if (tempScore && !/^(?:[1-9]|10)$/.test(tempScore)) {
                 showToast('점수는 1~10타만 입력할 수 있습니다.', 3000);
                 return;
-            }
+            }          
             if (tempScore) {
                 scores[currentScoreCourse][currentScorePlayer][currentScoreHole] = tempScore + (isPenalty ? ')' : '');
             } else {
@@ -3729,7 +3567,7 @@ async function clearPlayerNames(confirmed = false) {
         function renderCourseTable(courseName, index) {
             const pars = coursePars[courseName];
             const totalPar = pars.reduce(function(a, b) { return a + b; }, 0);
-            const spacer = index > 0 ? '<div style="height: 50px; margin: 0; padding: 0; background: transparent;"></div>' : '';
+            const spacer = index > 0 ? '<div style="height: 12px; margin: 0; padding: 0; background: transparent;"></div>' : '';
 
             // [개선] '파' 별도 칸 제거 → '홀' 아래에 (파) 2줄 표기 (파 클릭 시 조정 기능 유지)
             let html = spacer
@@ -3932,6 +3770,7 @@ async function clearPlayerNames(confirmed = false) {
             if (teamNameInput) {
                 teamNameInput.addEventListener('input', function() {
                     updateTeamName();
+                    autoSave();
                 });
                 teamNameInput.addEventListener('change', autoSave);
             }
@@ -3979,13 +3818,14 @@ async function clearPlayerNames(confirmed = false) {
                 nameModalCloseBtn.addEventListener('touchend', closeFn, { passive: false });
             }
         }
-
     </script>
 </div>
 </div>
 
 <p data-ke-size="size16">&nbsp;</p>
+
 <script>
+  // 일반용 2.1 서비스워커는 워치 페이지에서 등록하지 않음.
 function openPasisGuide(){
   window.open("https://songgeun25.tistory.com/576", "_blank");
 }
@@ -4075,5 +3915,65 @@ function openPasisYoutube(){
 })();
 </script>
  
+
+<button type="button" id="pasisGroupClose" class="pasis-group-return pasis-return-top" style="border-radius:9999px!important;-webkit-border-radius:9999px!important;" aria-label="조편성으로 돌아가기">×</button>
+<button type="button" id="pasisGroupBack" class="pasis-group-return pasis-return-bottom" style="border-radius:9999px!important;-webkit-border-radius:9999px!important;" aria-label="조편성으로 돌아가기">‹</button>
+<script>
+(function(){
+  var origin = window.location.origin;
+  var base = '/parkgolf-score/';
+  var params = new URLSearchParams(window.location.search);
+  var from = params.get('from') || params.get('source') || '';
+  var ref = document.referrer || '';
+  var fromGroup = /^(group|pasis-group|PASIS_GROUP)$/i.test(from);
+  if (!fromGroup) return;
+function pasisReturnTo(file){
+  var dest = new URL(file, location.href);
+  try {
+    if (window.opener && !window.opener.closed && window.opener.location.pathname === dest.pathname) {
+      window.opener.focus(); window.close();
+      setTimeout(function(){ location.replace(dest.href); }, 350); return;
+    }
+    if (document.referrer && new URL(document.referrer).pathname === dest.pathname && history.length > 1) { history.back(); return; }
+  } catch(e) {}
+  location.replace(dest.href);
+}
+  function goGroup(){ pasisReturnTo('PASIS_CLUB_GROUP.html'); }
+  ['pasisGroupClose','pasisGroupBack'].forEach(function(id){
+    var btn = document.getElementById(id);
+    btn.classList.add('visible');
+    btn.addEventListener('click',goGroup);
+  });
+})();
+</script>
+<dialog class="pasis-install-dialog" id="pasisInstallDialog">
+<h2>앱 설치 및 공유</h2>
+<h3 class="pasis-install-heading">홈 화면 설치 방법</h3>
+<p>앱 주소를 복사하여 NAVER 나 Chrome, 또는 Safari 주소창에 붙여넣으세요.</p>
+<button type="button" id="pasisCopyUrl">▣ 앱 주소 복사</button>
+<p><strong>삼성폰</strong><br>NAVER → 줄 2개(=) → 홈 화면에 추가<br>Chrome → 점 3개(⋮) → 설치 및 바로가기 만들기</p>
+<p><strong>아이폰</strong><br>Safari → 공유(↑) → 홈 화면에 추가</p>
+<hr class="pasis-install-divider">
+<button type="button" id="pasisShareUrl">카카오톡·메일로 공유</button>
+<input id="pasisPublicUrl" hidden readonly aria-label="앱 주소" value="https://leejh50-dotcom.github.io/parkgolf-score/PASIS_WATCH.html">
+<p id="pasisInstallMessage" role="status" aria-live="polite"></p>
+<button type="button" id="pasisInstallClose">닫기</button>
+</dialog>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), field=el('pasisPublicUrl'), url=field.value, dlg=el('pasisInstallDialog'), msg=el('pasisInstallMessage');
+async function copy(){
+ try{await navigator.clipboard.writeText(url);msg.textContent='주소를 복사했습니다. Chrome 또는 Safari 주소창에 붙여넣으세요.';return;}catch(e){}
+ field.hidden=false;field.focus();field.select();field.setSelectionRange(0,url.length);
+ try{if(document.execCommand('copy')){field.hidden=true;msg.textContent='주소를 복사했습니다. Chrome 또는 Safari 주소창에 붙여넣으세요.';return;}}catch(e){}
+ msg.textContent='주소 입력칸을 길게 눌러 복사하세요.';
+}
+el('pasisInstallOpen').onclick=()=>{msg.textContent='';field.hidden=true;dlg.showModal();};
+el('pasisInstallClose').onclick=()=>dlg.close();
+el('pasisCopyUrl').onclick=copy;
+el('pasisShareUrl').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'파시스워치',url});return;}catch(e){if(e.name==='AbortError')return;}}await copy();msg.textContent+=' 카카오톡 또는 메일에 붙여넣어 공유할 수 있습니다.';};
+})();
+</script>
+
 </body>
 </html>
