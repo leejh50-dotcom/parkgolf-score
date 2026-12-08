@@ -259,8 +259,10 @@ body.group-return-enabled>.group-return-button{display:flex!important}
 </style>
 <style>
 #pasisScorePad{position:fixed;z-index:3500;inset:auto 0 0;margin:0 auto;width:100%;max-width:760px;max-height:90dvh;overflow:auto;border:0;border-radius:22px 22px 0 0;padding:10px 8px calc(14px + env(safe-area-inset-bottom,0px));background:#dce0e7;color:#111;box-shadow:0 -4px 20px #0002}
+#pasisScorePad .padbar{display:flex;justify-content:flex-end;margin:0 0 7px;padding:0 6px;background:#f8f9fb;border-radius:14px}
+#pasisScorePad .padclose{display:grid;place-items:center;width:60px;height:44px;border:0;background:transparent;color:#111;padding:0}
 #pasisScorePad .padgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#pasisScorePad .padgrid button{height:clamp(44px,9dvh,72px);border:0;border-radius:12px;background:#fff;color:#111;font-size:30px;font-weight:650;box-shadow:0 1px 2px #0002;touch-action:manipulation}
+#pasisScorePad .padgrid button{height:clamp(44px,9dvh,72px);border:0;border-radius:12px;background:#fff;color:#111;font-size:30px;font-weight:400;box-shadow:0 1px 2px #0002;touch-action:manipulation}
 #pasisScorePad .padgrid button:active{background:#b8c9df}
 #pasisScorePad .padgrid button[data-key="back"]{background:transparent;box-shadow:none}
 </style>
@@ -932,7 +934,7 @@ el('pasisCopyUrl').onclick=copy;
 el('pasisShareUrl').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'파시스 청백 게임',url});return;}catch(e){if(e.name==='AbortError')return;}}await copy();msg.textContent+=' 카카오톡 또는 메일에 붙여넣어 공유할 수 있습니다.';};
 })();
 </script>
-<section id="pasisScorePad" hidden aria-label="타수 입력 숫자 자판"><div class="padgrid"><button type="button" data-key="1" aria-label="1">1</button><button type="button" data-key="2" aria-label="2">2</button><button type="button" data-key="3" aria-label="3">3</button><button type="button" data-key="4" aria-label="4">4</button><button type="button" data-key="5" aria-label="5">5</button><button type="button" data-key="6" aria-label="6">6</button><button type="button" data-key="7" aria-label="7">7</button><button type="button" data-key="8" aria-label="8">8</button><button type="button" data-key="9" aria-label="9">9</button><button type="button" data-key="-" aria-label="음수 전환">−</button><button type="button" data-key="0" aria-label="0">0</button><button type="button" data-key="back" aria-label="한 자리 지우기">⌫</button></div></section>
+<section id="pasisScorePad" hidden aria-label="타수 입력 숫자 자판"><div class="padbar"><button type="button" class="padclose" data-key="done" aria-label="숫자 자판 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 6 6L20 5"/></svg></button></div><div class="padgrid"><button type="button" data-key="1" aria-label="1">1</button><button type="button" data-key="2" aria-label="2">2</button><button type="button" data-key="3" aria-label="3">3</button><button type="button" data-key="4" aria-label="4">4</button><button type="button" data-key="5" aria-label="5">5</button><button type="button" data-key="6" aria-label="6">6</button><button type="button" data-key="7" aria-label="7">7</button><button type="button" data-key="8" aria-label="8">8</button><button type="button" data-key="9" aria-label="9">9</button><button type="button" data-key="-" aria-label="음수 전환">−</button><button type="button" data-key="0" aria-label="0">0</button><button type="button" data-key="back" aria-label="한 자리 지우기">⌫</button></div></section>
 <script>
 (()=>{
  const input=document.getElementById('score'),pad=document.getElementById('pasisScorePad');
@@ -943,7 +945,7 @@ el('pasisShareUrl').onclick=async()=>{if(navigator.share){try{await navigator.sh
  input.addEventListener('click',open);
  input.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pad.hidden?open():close();}else if(/^\d$/.test(e.key)||e.key==='-'||e.key==='Backspace'){e.preventDefault();open();key(e.key==='Backspace'?'back':e.key);}});
  pad.addEventListener('pointerdown',e=>{if(e.target.closest('[data-key]'))e.preventDefault();});
- pad.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)key(b.dataset.key);});
+ pad.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b){if(b.dataset.key==='done'){close();input.blur();}else key(b.dataset.key);}});
  document.addEventListener('pointerdown',e=>{if(!pad.hidden&&!pad.contains(e.target)&&e.target!==input)close();},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')close();});
  document.addEventListener('focusin',e=>{if(e.target!==input&&!pad.contains(e.target))close();});
