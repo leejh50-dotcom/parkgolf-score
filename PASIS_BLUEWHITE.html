@@ -258,11 +258,11 @@ body.group-return-enabled>.group-return-button{display:flex!important}
 .pasis-home-link{display:flex;align-items:center;justify-content:center;min-height:56px;margin:9px 9px 4px;padding:10px 5px;border-radius:12px;background:#2460df;color:#fff;text-decoration:none;text-align:center;font-size:clamp(15px,4vw,19px);font-weight:900}
 </style>
 <style>
-#pasisScorePad{position:fixed;z-index:3500;inset:auto 0 0;margin:0 auto;width:100%;max-width:760px;max-height:90dvh;overflow:auto;border:0;border-radius:22px 22px 0 0;padding:10px 8px calc(14px + env(safe-area-inset-bottom,0px));background:#dce0e7;color:#111;box-shadow:0 -4px 20px #0002}
-#pasisScorePad .padbar{display:flex;justify-content:flex-end;margin:0 0 7px;padding:0 6px;background:#f8f9fb;border-radius:14px}
-#pasisScorePad .padclose{display:grid;place-items:center;width:60px;height:44px;border:0;background:transparent;color:#111;padding:0}
-#pasisScorePad .padgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#pasisScorePad .padgrid button{height:clamp(44px,9dvh,72px);border:0;border-radius:12px;background:#fff;color:#111;font-size:30px;font-weight:400;box-shadow:0 1px 2px #0002;touch-action:manipulation}
+#pasisScorePad{position:fixed;z-index:3500;inset:auto 0 0;margin:0 auto;width:100%;max-width:760px;max-height:48dvh;overflow:auto;border:0;border-radius:22px 22px 0 0;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#dce0e7;color:#111;box-shadow:0 -4px 20px #0002}
+#pasisScorePad .padbar{display:flex;justify-content:flex-end;margin:0 0 5px;padding:0 6px;background:#f8f9fb;border-radius:14px}
+#pasisScorePad .padclose{display:grid;place-items:center;width:60px;height:34px;border:0;background:transparent;color:#111;padding:0}
+#pasisScorePad .padgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#pasisScorePad .padgrid button{height:clamp(38px,6.3dvh,52px);border:0;border-radius:12px;background:#fff;color:#111;font-size:30px;font-weight:400;box-shadow:0 1px 2px #0002;touch-action:manipulation}
 #pasisScorePad .padgrid button:active{background:#b8c9df}
 #pasisScorePad .padgrid button[data-key="back"]{background:transparent;box-shadow:none}
 </style>
@@ -939,7 +939,7 @@ el('pasisShareUrl').onclick=async()=>{if(navigator.share){try{await navigator.sh
 (()=>{
  const input=document.getElementById('score'),pad=document.getElementById('pasisScorePad');
  let oldPadding='';
- function open(){if(!pad.hidden)return;pad.hidden=false;input.setAttribute('aria-expanded','true');oldPadding=document.body.style.paddingBottom;document.body.style.paddingBottom=pad.offsetHeight+'px';if(input.getBoundingClientRect().bottom>pad.getBoundingClientRect().top-12)input.scrollIntoView({block:'center',behavior:'instant'});}
+ function open(){if(!pad.hidden)return;pad.hidden=false;input.setAttribute('aria-expanded','true');oldPadding=document.body.style.paddingBottom;document.body.style.paddingBottom=pad.offsetHeight+'px';requestAnimationFrame(()=>{if(pad.hidden)return;const overlap=input.getBoundingClientRect().bottom-pad.getBoundingClientRect().top+16;if(overlap>0)window.scrollBy({top:overlap,behavior:'instant'});});}
  function close(){if(pad.hidden)return;pad.hidden=true;input.setAttribute('aria-expanded','false');document.body.style.paddingBottom=oldPadding;if(input.value==='-'){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}input.dispatchEvent(new Event('change',{bubbles:true}));}
  function key(k){let v=input.value;if(k==='-')v=v.startsWith('-')?v.slice(1):'-'+v;else if(k==='back')v=v.slice(0,-1);else if(/^\d$/.test(k)){let next=(v+k).replace(/^(-?)0+(?=\d)/,'$1');if(Math.abs(Number(next))<=500)v=next;}input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}));}
  input.addEventListener('click',open);
