@@ -257,6 +257,17 @@ body.group-return-enabled>.group-return-button{display:flex!important}
 
 .pasis-home-link{display:flex;align-items:center;justify-content:center;min-height:56px;margin:9px 9px 4px;padding:10px 5px;border-radius:12px;background:#2460df;color:#fff;text-decoration:none;text-align:center;font-size:clamp(15px,4vw,19px);font-weight:900}
 </style>
+<style>
+#pasisScorePad{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:760px;max-height:90dvh;overflow:auto;border:0;border-radius:22px 22px 0 0;padding:10px 8px calc(14px + env(safe-area-inset-bottom,0px));background:#dce0e7;color:#111;box-shadow:0 -4px 20px #0002}
+#pasisScorePad::backdrop{background:transparent}
+#pasisScorePad .padbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#pasisScorePad .padbar button{border:0;background:transparent;color:#0754a5;font-size:18px;font-weight:800;padding:8px;min-height:44px}
+#pasisPadValue{flex:1;text-align:center;font-size:28px;font-weight:900;min-width:0;font-variant-numeric:tabular-nums}
+#pasisScorePad .padgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#pasisScorePad .padgrid button{height:clamp(44px,9dvh,72px);border:0;border-radius:12px;background:#fff;color:#111;font-size:30px;font-weight:650;box-shadow:0 1px 2px #0002;touch-action:manipulation}
+#pasisScorePad .padgrid button:active{background:#b8c9df}
+#pasisScorePad .padgrid button[data-key="back"]{background:transparent;box-shadow:none}
+</style>
 </head>
 <body><div class="wrap">
 <header class="hero"><div class="brand">🏌️ 파시스 <span style="color:#ffe064">청백</span> 게임</div><small>파크골프 친선경기 · 함께 즐기는 오늘의 운수</small><button type="button" class="pasis-share-icon" id="pasisInstallOpen" aria-label="앱 설치 및 공유" title="앱 설치 및 공유"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg></button></header>
@@ -269,7 +280,7 @@ body.group-return-enabled>.group-return-button{display:flex!important}
 </div>
 <div class="pair">
  <div><label class="label" for="player">👤 내 이름</label><input class="input" id="player" placeholder="이름 입력" autocomplete="name" maxlength="25"><div class="holeinone-guide">홀인원 수는 이름옆에 표기-예, 홍길동(1)</div></div>
- <div><label class="label" for="score">⛳ 총점</label><input class="input" id="score" type="number" inputmode="numeric" placeholder="타수" min="1" max="500"></div>
+ <div><label class="label" for="score">⛳ 총점</label><input class="input" id="score" type="text" inputmode="none" readonly aria-haspopup="dialog" placeholder="타수"></div>
 </div>
 <div class="submitrow"><button id="send" class="big submit-incomplete" disabled>✈ 제출</button><button id="star" class="star" disabled title="전원 전송 후 청백 무작위 결정" aria-label="청백 결정">☆</button></div>
 <div class="guide" id="guide" role="status">별표가 빨간색으로 변하면 누르세요. 아래에 결과가 표시됩니다</div>
@@ -385,7 +396,7 @@ function updateSubmitButton(){
     && [...clean($('teamName').value)].length>=3
     && Number.isInteger(n)&&n>=2&&n<=50
     && !!clean($('player').value)&&[...clean($('player').value)].length<=25
-    && !!scoreText&&Number.isInteger(score)&&score>=1&&score<=500;
+    && !!scoreText&&Number.isInteger(score)&&score>=-500&&score<=500;
   button.disabled=!ready;
   button.classList.toggle('submit-incomplete',!ready);
 }
@@ -598,7 +609,7 @@ $('send').onclick=()=>{
   try{validRoom();validCount();const name=clean($('player').value),score=Number($('score').value),expected=count();
     if(current?.players?.[uid]){alert('이미 제출되었습니다');return;}
     if(!name||name.length>25)throw Error('이름을 입력하세요.');
-    if(!Number.isInteger(score)||score<1||score>500)throw Error('총점을 1~500 사이의 숫자로 입력하세요.');
+    if(!clean($('score').value)||!Number.isInteger(score)||score< -500||score>500)throw Error('총점을 -500~500 사이의 정수로 입력하세요.');
     transaction((tx,snap,r)=>{
       if(!r){
         tx.set(snap.ref,{date:day,course:clean($('course').value),team:clean($('teamName').value),expected_count:expected,
@@ -923,6 +934,28 @@ el('pasisInstallOpen').onclick=()=>{msg.textContent='';field.hidden=true;dlg.sho
 el('pasisInstallClose').onclick=()=>dlg.close();
 el('pasisCopyUrl').onclick=copy;
 el('pasisShareUrl').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'파시스 청백 게임',url});return;}catch(e){if(e.name==='AbortError')return;}}await copy();msg.textContent+=' 카카오톡 또는 메일에 붙여넣어 공유할 수 있습니다.';};
+})();
+</script>
+<dialog id="pasisScorePad" aria-label="타수 입력 숫자 자판"><div class="padbar"><button type="button" id="pasisPadCancel">취소</button><output id="pasisPadValue" aria-live="polite">타수</output><button type="button" id="pasisPadDone" aria-label="타수 입력 확인">✓ 확인</button></div><div class="padgrid"><button type="button" data-key="1" aria-label="1">1</button><button type="button" data-key="2" aria-label="2">2</button><button type="button" data-key="3" aria-label="3">3</button><button type="button" data-key="4" aria-label="4">4</button><button type="button" data-key="5" aria-label="5">5</button><button type="button" data-key="6" aria-label="6">6</button><button type="button" data-key="7" aria-label="7">7</button><button type="button" data-key="8" aria-label="8">8</button><button type="button" data-key="9" aria-label="9">9</button><button type="button" data-key="-" aria-label="음수 전환">−</button><button type="button" data-key="0" aria-label="0">0</button><button type="button" data-key="back" aria-label="한 자리 지우기">⌫</button></div></dialog>
+<script>
+(()=>{
+ const input=document.getElementById('score'),pad=document.getElementById('pasisScorePad'),out=document.getElementById('pasisPadValue'),done=document.getElementById('pasisPadDone');
+ let draft='',fresh=true;
+ function paint(){out.textContent=draft||'타수';done.disabled=draft==='-';}
+ function open(){if(pad.open)return;draft=input.value;fresh=true;paint();pad.showModal();}
+ function close(){pad.close();}
+ function commit(){if(draft==='-')return;input.value=draft===''?'':String(Number(draft));input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));close();}
+ function key(k){
+  if(k==='-'){draft=draft.startsWith('-')?draft.slice(1):'-'+draft;fresh=false;}
+  else if(k==='back'){draft=draft.slice(0,-1);fresh=false;}
+  else if(/^\d$/.test(k)){let next=fresh?k:draft+k;fresh=false;if(Math.abs(Number(next))<=500)draft=next.replace(/^(-?)0+(?=\d)/,'$1');}
+  paint();
+ }
+ input.addEventListener('click',open);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ pad.querySelector('.padgrid').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)key(b.dataset.key);});
+ done.addEventListener('click',commit);document.getElementById('pasisPadCancel').addEventListener('click',close);
+ pad.addEventListener('keydown',e=>{if(/^\d$/.test(e.key)||e.key==='-'||e.key==='Backspace'){e.preventDefault();key(e.key==='Backspace'?'back':e.key);}else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();commit();}});
 })();
 </script>
 </body></html>
